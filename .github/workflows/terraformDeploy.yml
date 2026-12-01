@@ -1,5 +1,3 @@
-name: 'Terraform deploy'
-
 on:
   push:
     branches: [ "main" ]
@@ -21,23 +19,11 @@ jobs:
     steps:
     - uses: actions/checkout@v2
     - uses: hashicorp/setup-terraform@v1 
-    
-    - name: Testing
-      id: test
-      run: ls -a
-      
+
     - name: Terraform init
       id: init
-      run: terraform init -backend-config="sas_token=${{secrets.SAS_TOKEN}}"
-      
-    - name: Terraform validate
-      id: validate
+      run: terraform init
       run: terraform validate -no-color
-
-    - name: Terraform plan
-      id: plan
       run: terraform plan -out plan.out
 
-    - name: Terraform apply
-      id: apply
-      run: terraform apply "plan.out"
+      
